@@ -1,0 +1,26 @@
+backend:
+  name: turbo-github
+  turbo_site_id: PASTE-SITE-ID-HERE
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: shop
+    label: Products
+    files:
+      - name: products
+        label: Product List
+        file: data/products.json
+        fields:
+          - label: Products
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Price", name: price, widget: string, required: false }
+              - { label: "Details", name: details, widget: text, required: false }
+              - { label: "Photo", name: image, widget: image, required: false }
+              - { label: "File (PDF etc.)", name: file, widget: file, required: false }
