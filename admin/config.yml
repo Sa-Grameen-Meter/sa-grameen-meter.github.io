@@ -1,6 +1,6 @@
 backend:
   name: turbo-github
-    turbo_site_id: 277b02c1-a4f0-4e6e-834c-f22d63dbb04b
+  turbo_site_id: 277b02c1-a4f0-4e6e-834c-f22d63dbb04b
   branch: main
 
 media_folder: images/uploads
