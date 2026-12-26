@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Grammen Meter | এসএ গ্রামীণ মিটার - ডিজিটাল ও প্রিপেইড মিটার সেবা</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.18); opacity: 0; }
+            100% { transform: scale(1.18); opacity: 0; }
+        }
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Top Notice Bar -->
+    <div class="bg-brand-900 text-brand-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <p class="mx-auto sm:mx-0">
+                <i class="fa-solid fa-bolt text-accent-500 mr-1.5"></i>
+                সারা বাংলাদেশে দ্রুত ডিজিটাল ও প্রিপেইড মিটার সরবরাহ ও ইনস্টলেশন সেবা!
+            </p>
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="tel:+8801898798947" class="hover:text-accent-500 transition">
+                    <i class="fa-solid fa-phone mr-1"></i> +880 1898-798947
+                </a>
+                <span>|</span>
+                <span class="text-brand-100"><i class="fa-solid fa-clock mr-1"></i> ২৪/৭ সাপোর্ট</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1) Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-3">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-teal-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-gauge-high text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg sm:text-xl font-bold text-brand-900 tracking-tight">SA Grammen Meter</span>
+                        <span class="block text-xs font-semibold text-brand-600">এসএ গ্রামীণ মিটার</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 font-medium text-slate-700">
+                    <a href="#home" class="hover:text-brand-700 transition">হোম</a>
+                    <a href="#services" class="hover:text-brand-700 transition">সেবাসমূহ</a>
+                    <a href="#products" class="hover:text-brand-700 transition">পণ্য ও প্যাকেজ</a>
+                    <a href="#about" class="hover:text-brand-700 transition">আমাদের সম্পর্কে</a>
+                    <a href="#contact" class="hover:text-brand-700 transition">যোগাযোগ</a>
+                </nav>
+
+                <!-- Desktop Call Button -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="tel:+8801898798947" class="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-phone-volume text-sm"></i>
+                        <span>কল করুন: 01898798947</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg">
+            <div class="px-4 pt-2 pb-5 space-y-2 font-medium">
+                <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-700">হোম</a>
+                <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-700">সেবাসমূহ</a>
+                <a href="#products" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-700">পণ্য ও প্যাকেজ</a>
+                <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-700">আমাদের সম্পর্কে</a>
+                <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-brand-50 hover:text-brand-700">যোগাযোগ</a>
+                <div class="pt-2">
+                    <a href="tel:+8801898798947" class="mobile-link w-full flex justify-center items-center gap-2 bg-brand-700 text-white font-semibold px-4 py-3 rounded-xl">
+                        <i class="fa-solid fa-phone-volume"></i> কল করুন: +880 1898-798947
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2) Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-teal-900 text-white">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-700/60 border border-brand-500/40 text-brand-100 text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+                        বিশ্বস্ত ডিজিটাল ও প্রিপেইড মিটার সমাধান
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5">
+                        নির্ভরযোগ্য <span class="text-accent-500">মিটার ও বিদ্যুৎ সেবা</span> এখন আপনার হাতের নাগালে
+                    </h1>
+                    <p class="text-base sm:text-lg text-brand-100 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        <strong>SA Grammen Meter (এসএ গ্রামীণ মিটার)</strong> দিচ্ছে আধুনিক ডিজিটাল, প্রিপেইড ও স্মার্ট সাব-মিটার সরবরাহ, দক্ষ টেকনিশিয়ান দ্বারা ইনস্টলেশন এবং ২৪/৭ মেইনটেন্যান্স সাপোর্ট—সঠিক মূল্যে ও দ্রুত সময়ে।
+                    </p>
+
+                    <!-- Hero CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#products" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-accent-500 hover:bg-accent-600 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-base">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>পণ্য দেখুন ও অর্ডার করুন</span>
+                        </a>
+                        <button type="button" onclick="openWhatsApp('হ্যালো SA Grammen Meter, আমি মিটার সম্পর্কে জানতে চাই।')" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-base cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>WhatsApp: 01898798947</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-8 pt-8 border-t border-brand-700/60 flex flex-wrap justify-center lg:justify-start gap-6 text-sm text-brand-100">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-accent-500"></i> ১০০% অরিজিনাল প্রোডাক্ট</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-accent-500"></i> ওয়ারেন্টি সুবিধা</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-truck-fast text-accent-500"></i> দ্রুত ডেলিভারি ও সেটআপ</div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
+                        <div class="bg-slate-900 rounded-2xl p-6 text-white shadow-inner border border-slate-700">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Digital Smart Meter</span>
+                                <span class="inline-flex items-center gap-1.5 text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active
+                                </span>
+                            </div>
+                            <div class="bg-[#a7c4a0] text-slate-900 rounded-xl p-4 font-mono border-4 border-slate-800 shadow-inner mb-5">
+                                <div class="flex justify-between text-xs font-bold opacity-80 mb-1">
+                                    <span>SA GRAMMEN</span>
+                                    <span>kWh</span>
+                                </div>
+                                <div class="text-4xl font-bold tracking-widest text-right py-2">
+                                    01428.5
+                                </div>
+                                <div class="flex justify-between text-[11px] font-semibold mt-1 border-t border-slate-800/20 pt-1">
+                                    <span>230V / 50Hz</span>
+                                    <span>Class 1.0</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="bg-slate-800/80 p-3 rounded-xl flex items-center gap-2.5">
+                                    <i class="fa-solid fa-bolt text-accent-500 text-lg"></i>
+                                    <div>
+                                        <p class="text-slate-400">নির্ভুল রিডিং</p>
+                                        <p class="font-bold">৯৯.৯% সঠিক</p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-800/80 p-3 rounded-xl flex items-center gap-2.5">
+                                    <i class="fa-solid fa-screwdriver-wrench text-emerald-400 text-lg"></i>
+                                    <div>
+                                        <p class="text-slate-400">ইনস্টলেশন</p>
+                                        <p class="font-bold">এক্সপার্ট টিম</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">আমাদের সেবাসমূহ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">কেন আপনার প্রয়োজনে আমরাই সেরা?</h2>
+                <p class="text-slate-600 text-base sm:text-lg">বাসাবাড়ি, দোকান, অফিস কিংবা ফ্যাক্টরির জন্য মিটার সরবরাহ থেকে শুরু করে নিয়মিত রক্ষণাবেক্ষণ—সবকিছু এক জায়গায়।</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-6 hover:shadow-xl hover:border-brand-500/40 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center text-2xl mb-5 group-hover:bg-brand-700 group-hover:text-white transition">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">ডিজিটাল ও প্রিপেইড মিটার সরবরাহ</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">উচ্চমানের সিঙ্গেল-ফেজ ও থ্রি-ফেজ ডিজিটাল, প্রিপেইড এবং স্মার্ট সাব-মিটার খুচরা ও পাইকারি সরবরাহ।</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-6 hover:shadow-xl hover:border-brand-500/40 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-5 group-hover:bg-teal-700 group-hover:text-white transition">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">ইনস্টলেশন ও সেটআপ</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">অভিজ্ঞ ইলেকট্রিশিয়ান ও টেকনিশিয়ান দ্বারা নিরাপদ ওয়ারিং, মিটার বোর্ড সেটিং ও টেস্টিং সুবিধা।</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-6 hover:shadow-xl hover:border-brand-500/40 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-5 group-hover:bg-amber-500 group-hover:text-white transition">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">২৪/৭ সাপোর্ট ও সার্ভিসিং</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">মিটারে যেকোনো কারিগরি ত্রুটি, রিডিং সমস্যা বা রিপ্লেসমেন্টে দ্রুত কল ও অন-সাইট সাপোর্ট।</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-6 hover:shadow-xl hover:border-brand-500/40 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-5 group-hover:bg-emerald-700 group-hover:text-white transition">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">ন্যায্য মূল্য ও ওয়ারেন্টি</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">কোনো গোপন চার্জ নেই। বাজারের সেরা দামে ১০০% আসল মিটার এবং নির্ভরযোগ্য সার্ভিস ওয়ারেন্টি।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) Products / Packages Showcase Section -->
+    <section id="products" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+                <div>
+                    <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">পণ্য ও প্যাকেজ</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">জনপ্রিয় মিটার কালেকশন</h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">পাইকারি অর্ডার বা কাস্টম কোটেশনের জন্য সরাসরি কল করুন: <strong class="text-brand-800">+880 1898-798947</strong></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product Card 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative bg-slate-100 h-52 flex items-center justify-center p-6">
+                        <span class="absolute top-4 left-4 bg-brand-700 text-white text-xs font-bold px-3 py-1 rounded-full">জনপ্রিয়</span>
+                        <div class="w-28 h-32 bg-white rounded-xl border-2 border-slate-300 shadow-md flex flex-col items-center justify-center p-3">
+                            <div class="w-full h-10 bg-[#b5cca9] rounded border border-slate-400 flex items-center justify-center font-mono text-xs font-bold text-slate-900 mb-3">00425.0</div>
+                            <i class="fa-solid fa-bolt text-brand-600 text-2xl"></i>
+                            <span class="text-[10px] font-bold text-slate-500 mt-1">1-PHASE</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">সিঙ্গেল-ফেজ ডিজিটাল সাব-মিটার</h3>
+                        <p class="text-slate-600 text-sm mb-4">বাসাবাড়ি, মেস বা ছোট দোকানের আলাদা বিদ্যুৎ বিল হিসাব করার জন্য সবচেয়ে নির্ভরযোগ্য মিটার।</p>
+                        <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>ভোল্টেজ: 220V - 240V (50Hz)</li>
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>১ বছরের রিপ্লেসমেন্ট ওয়ারেন্টি</li>
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>স্পষ্ট ডিজিটাল LCD ডিসপ্লে</li>
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-500 block">মূল্য মাত্র</span>
+                                <span class="text-2xl font-bold text-brand-800">৳ ৮৫০</span>
+                            </div>
+                            <button onclick="openOrderModal('সিঙ্গেল-ফেজ ডিজিটাল সাব-মিটার', 850)" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                                অর্ডার করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="bg-white rounded-2xl border-2 border-brand-600 overflow-hidden shadow-md hover:shadow-xl transition duration-300 flex flex-col relative">
+                    <div class="relative bg-brand-50 h-52 flex items-center justify-center p-6">
+                        <span class="absolute top-4 left-4 bg-accent-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">বেস্ট সেলার</span>
+                        <div class="w-28 h-32 bg-white rounded-xl border-2 border-brand-600 shadow-md flex flex-col items-center justify-center p-3">
+                            <div class="w-full h-10 bg-[#b5cca9] rounded border border-slate-400 flex items-center justify-center font-mono text-xs font-bold text-slate-900 mb-2">CARD OK</div>
+                            <div class="grid grid-cols-3 gap-1 w-full px-2">
+                                <span class="h-1.5 bg-slate-300 rounded"></span><span class="h-1.5 bg-slate-300 rounded"></span><span class="h-1.5 bg-slate-300 rounded"></span>
+                                <span class="h-1.5 bg-slate-300 rounded"></span><span class="h-1.5 bg-slate-300 rounded"></span><span class="h-1.5 bg-slate-300 rounded"></span>
+                            </div>
+                            <span class="text-[10px] font-bold text-brand-700 mt-2">PREPAID</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">স্মার্ট প্রিপেইড মিটার (Full Set)</h3>
+                        <p class="text-slate-600 text-sm mb-4">আধুনিক কার্ড/টোকেন সিস্টেম প্রিপেইড মিটার। অপ্রয়োজনীয় বিদ্যুৎ অপচয় রোধে কার্যকর সমাধান।</p>
+                        <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>অটো লোড-লিমিট ও অ্যালার্ট ফিচার</li>
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>টেম্পার-প্রুফ সিকিউরিটি সিস্টেম</li>
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>২ বছরের সার্ভিস ওয়ারেন্টি</li>
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-500 block">মূল্য মাত্র</span>
+                                <span class="text-2xl font-bold text-brand-800">৳ ২,৮০০</span>
+                            </div>
+                            <button onclick="openOrderModal('স্মার্ট প্রিপেইড মিটার (Full Set)', 2800)" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                                অর্ডার করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative bg-slate-100 h-52 flex items-center justify-center p-6">
+                        <span class="absolute top-4 left-4 bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-full">হেভি ডিউটি</span>
+                        <div class="w-32 h-32 bg-white rounded-xl border-2 border-slate-400 shadow-md flex flex-col items-center justify-center p-3">
+                            <div class="w-full h-10 bg-[#b5cca9] rounded border border-slate-400 flex items-center justify-center font-mono text-xs font-bold text-slate-900 mb-3">09842.7</div>
+                            <i class="fa-solid fa-industry text-teal-700 text-2xl"></i>
+                            <span class="text-[10px] font-bold text-slate-500 mt-1">3-PHASE</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">থ্রি-ফেজ ইন্ডাস্ট্রিয়াল মিটার</h3>
+                        <p class="text-slate-600 text-sm mb-4">অফিস, কারখানা, মার্কেট কিংবা বড় বাণিজ্যিক প্রতিষ্ঠানের উচ্চ লোড বহনে সক্ষম।</p>
+                        <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>ভোল্টেজ: 400V / 440V (3-Phase)</li>
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>হাই-এক্যুরেসি ডিজিটাল ক্যালিব্রেশন</li>
+                            <li><i class="fa-solid fa-check text-brand-600 mr-2"></i>দক্ষ টেকনিশিয়ান দ্বারা সেটআপ সুবিধা</li>
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-500 block">মূল্য মাত্র</span>
+                                <span class="text-2xl font-bold text-brand-800">৳ ৪,৫০০</span>
+                            </div>
+                            <button onclick="openOrderModal('থ্রি-ফেজ ইন্ডাস্ট্রিয়াল মিটার', 4500)" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                                অর্ডার করুন
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) About / Why Choose Us Section -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6">
+                    <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">আমাদের সম্পর্কে</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-5">
+                        গ্রাহকের আস্থা ও সঠিক সেবাই <span class="text-brand-700">এসএ গ্রামীণ মিটার</span>-এর মূল শক্তি
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        আমরা দীর্ঘদিন ধরে ঢাকা ও সারা বাংলাদেশের বাসাবাড়ি, মার্কেট এবং বাণিজ্যিক প্রতিষ্ঠানে মানসম্মত ডিজিটাল, প্রিপেইড ও সাব-মিটার সরবরাহ এবং ইনস্টলেশন সেবা দিয়ে আসছি। আমাদের লক্ষ্য হলো প্রতিটি গ্রাহককে সাশ্রয়ী মূল্যে নির্ভুল মিটার এবং দ্রুত বিক্রয়োত্তর সেবা নিশ্চিত করা।
+                    </p>
+                    <ul class="space-y-3 mb-8 text-slate-700 font-medium">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-1"></i>
+                            <span>অভিজ্ঞ ও প্রশিক্ষিত ইলেকট্রিক্যাল টেকনিশিয়ান টিম</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-1"></i>
+                            <span>ঢাকায় ২৪ ঘণ্টার মধ্যে ডেলিভারি ও ইনস্টলেশন সুবিধা</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-1"></i>
+                            <span>খুচরা ও পাইকারি ক্রেতাদের জন্য বিশেষ ডিসকাউন্ট</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-brand-700 font-bold hover:text-brand-800 transition">
+                        <span>আমাদের সাথে কথা বলুন</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <div class="bg-brand-50 border border-brand-100 rounded-2xl p-6 text-center">
+                            <div class="text-3xl sm:text-4xl font-bold text-brand-800 mb-1">১,৫০০+</div>
+                            <p class="text-sm sm:text-base font-medium text-slate-600">সন্তুষ্ট গ্রাহক</p>
+                        </div>
+                        <div class="bg-teal-50 border border-teal-100 rounded-2xl p-6 text-center">
+                            <div class="text-3xl sm:text-4xl font-bold text-teal-800 mb-1">৫+ বছর</div>
+                            <p class="text-sm sm:text-base font-medium text-slate-600">কাজের অভিজ্ঞতা</p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-6 text-center">
+                            <div class="text-3xl sm:text-4xl font-bold text-amber-600 mb-1">২৪/৭</div>
+                            <p class="text-sm sm:text-base font-medium text-slate-600">দ্রুত সেবা ও সাপোর্ট</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
+                            <div class="text-3xl sm:text-4xl font-bold text-slate-800 mb-1">৯৯%</div>
+                            <p class="text-sm sm:text-base font-medium text-slate-600">পজিটিভ রিভিউ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">যোগাযোগ ও অর্ডার</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-3">এখনই অর্ডার বা পরামর্শের জন্য ফর্মটি পূরণ করুন</h2>
+                <p class="text-slate-600">আমাদের প্রতিনিধি খুব দ্রুত আপনার সাথে ফোনে যোগাযোগ করবেন।</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Contact Info Card -->
+                <div class="lg:col-span-5 bg-brand-900 text-white rounded-3xl p-8 shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6">সরাসরি যোগাযোগ করুন</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-800 flex items-center justify-center text-accent-500 shrink-0">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-brand-100 text-sm">ফোন নম্বর (কল / ইমো)</p>
+                                <a href="tel:+8801898798947" class="text-lg font-bold hover:text-accent-500 transition">+880 1898-798947</a>
+                                <p class="text-xs text-brand-100/80">(01898798947)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-800 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-brand-100 text-sm">WhatsApp সাপোর্ট</p>
+                                <button type="button" onclick="openWhatsApp('হ্যালো SA Grammen Meter, আমি যোগাযোগ করতে চাই।')" class="text-lg font-bold hover:text-emerald-400 transition cursor-pointer text-left">
+                                    +880 1898-798947
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-800 flex items-center justify-center text-accent-500 shrink-0">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-brand-100 text-sm">ইমেইল</p>
+                                <a href="mailto:info@sagrammenmeter.com" class="text-base sm:text-lg font-semibold hover:text-accent-500 transition">info@sagrammenmeter.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-800 flex items-center justify-center text-accent-500 shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-brand-100 text-sm">ঠিকানা</p>
+                                <p class="text-base font-medium leading-relaxed">মিরপুর-১০, ঢাকা-১২১৬, বাংলাদেশ।<br><span class="text-xs text-brand-100/80">(সারা দেশে কুরিয়ার ও হোম সার্ভিস সুবিধা)</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Form Card -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-slate-700 mb-1.5">আপনার নাম <span class="text-red-500">*</span></label>
+                                <input type="text" id="name" required placeholder="যেমন: মোঃ আরিফুল ইসলাম" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">মোবাইল নম্বর <span class="text-red-500">*</span></label>
+                                <input type="tel" id="phone" required placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="service" class="block text-sm font-semibold text-slate-700 mb-1.5">পণ্য / সেবা নির্বাচন করুন <span class="text-red-500">*</span></label>
+                            <select id="service" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none bg-white transition">
+                                <option value="">-- একটি অপশন বেছে নিন --</option>
+                                <option value="সিঙ্গেল-ফেজ ডিজিটাল সাব-মিটার (৳ ৮৫০)">সিঙ্গেল-ফেজ ডিজিটাল সাব-মিটার (৳ ৮৫০)</option>
+                                <option value="স্মার্ট প্রিপেইড মিটার Full Set (৳ ২,৮০০)">স্মার্ট প্রিপেইড মিটার Full Set (৳ ২,৮০০)</option>
+                                <option value="থ্রি-ফেজ ইন্ডাস্ট্রিয়াল মিটার (৳ ৪,৫০০)">থ্রি-ফেজ ইন্ডাস্ট্রিয়াল মিটার (৳ ৪,৫০০)</option>
+                                <option value="মিটার ইনস্টলেশন ও সেটআপ সেবা">মিটার ইনস্টলেশন ও সেটআপ সেবা</option>
+                                <option value="মিটার সার্ভিসিং / মেরামত / অন্যান্য">মিটার সার্ভিসিং / মেরামত / অন্যান্য</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="address" class="block text-sm font-semibold text-slate-700 mb-1.5">ঠিকানা / এলাকা <span class="text-red-500">*</span></label>
+                            <textarea id="address" rows="3" required placeholder="আপনার বাসা/দোকানের ঠিকানা এবং কোনো বিশেষ তথ্য থাকলে লিখুন..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>অর্ডার / মেসেজ পাঠান</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">SA Grammen Meter</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        এসএ গ্রামীণ মিটার — ডিজিটাল, প্রিপেইড ও স্মার্ট মিটার সরবরাহ, ইনস্টলেশন এবং সার্ভিসিং-এ আপনার বিশ্বস্ত প্রতিষ্ঠান।
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">দ্রুত লিংক</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-brand-500 transition">হোম</a></li>
+                        <li><a href="#services" class="hover:text-brand-500 transition">সেবাসমূহ</a></li>
+                        <li><a href="#products" class="hover:text-brand-500 transition">পণ্য ও প্যাকেজ</a></li>
+                        <li><a href="#contact" class="hover:text-brand-500 transition">যোগাযোগ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">যোগাযোগ</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><i class="fa-solid fa-location-dot text-brand-500 mr-2"></i>মিরপুর-১০, ঢাকা, বাংলাদেশ</li>
+                        <li><a href="tel:+8801898798947" class="hover:text-brand-500 transition"><i class="fa-solid fa-phone text-brand-500 mr-2"></i>+880 1898-798947 (01898798947)</a></li>
+                        <li><i class="fa-solid fa-envelope text-brand-500 mr-2"></i>info@sagrammenmeter.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-slate-500 gap-2">
+                <p>&copy; ২০২৬ SA Grammen Meter (এসএ গ্রামীণ মিটার)। সর্বস্বত্ব সংরক্ষিত।</p>
+                <p>Hotline: +880 1898-798947</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Order Modal -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+            <button onclick="closeOrderModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="mb-4">
+                <span class="text-xs font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">দ্রুত অর্ডার</span>
+                <h3 id="modal-product-title" class="text-xl font-bold text-slate-900 mt-2">পণ্যের নাম</h3>
+                <p class="text-sm text-slate-500">একক মূল্য: <span id="modal-unit-price" class="font-bold text-brand-700">৳ 0</span> | হটলাইন: <a href="tel:+8801898798947" class="font-semibold text-brand-700 hover:underline">01898798947</a></p>
+            </div>
+            <form id="modal-order-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">আপনার নাম</label>
+                    <input type="text" id="modal-name" required placeholder="যেমন: মোঃ আরিফুল ইসলাম" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-600 outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর</label>
+                        <input type="tel" id="modal-phone" required placeholder="01XXXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-600 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">পরিমাণ (পিস)</label>
+                        <input type="number" id="modal-qty" min="1" value="1" oninput="updateModalTotal()" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-600 outline-none text-sm font-bold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">সম্পূর্ণ ঠিকানা</label>
+                    <input type="text" id="modal-area" required placeholder="বাসা, রোড, এলাকা, জেলা" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-600 outline-none text-sm">
+                </div>
+
+                <div class="bg-brand-50 border border-brand-100 rounded-xl px-4 py-2.5 flex justify-between items-center text-sm">
+                    <span class="font-medium text-slate-700">মোট সম্ভাব্য মূল্য:</span>
+                    <span id="modal-total-price" class="text-lg font-bold text-brand-800">৳ 0</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="sendOrderViaWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-sm cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp-এ অর্ডার
+                    </button>
+                    <button type="button" onclick="copyOrderDetails()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-sm cursor-pointer">
+                        <i class="fa-regular fa-copy"></i> তথ্য কপি করুন
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-6 py-3.5 rounded-2xl shadow-2xl items-center gap-3 border border-slate-700 max-w-sm w-[90%] sm:w-auto">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-xl shrink-0"></i>
+        <p id="toast-message" class="text-sm font-medium">আপনার তথ্য সফলভাবে পাঠানো হয়েছে!</p>
+    </div>
+
+    <!-- 6) Floating Call & WhatsApp Buttons -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+        <!-- Call Button -->
+        <a href="tel:+8801898798947" aria-label="Call +880 1898-798947" class="w-14 h-14 rounded-full bg-brand-700 hover:bg-brand-800 text-white shadow-lg flex items-center justify-center text-xl transition transform hover:scale-110">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <!-- WhatsApp Button -->
+        <button type="button" onclick="openWhatsApp('হ্যালো SA Grammen Meter, আমি মিটার সম্পর্কে জানতে চাই।')" aria-label="WhatsApp +880 1898-798947" class="relative whatsapp-pulse w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg flex items-center justify-center text-2xl transition transform hover:scale-110 cursor-pointer">
+            <i class="fa-brands fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        const BUSINESS_WA_NUMBER = '8801898798947';
+        let currentProductName = '';
+        let currentUnitPrice = 0;
+
+        // Dynamic WhatsApp launcher
+        function openWhatsApp(messageText) {
+            const url = 'https://wa.me/' + BUSINESS_WA_NUMBER + '?text=' + encodeURIComponent(messageText);
+            window.location.href = url;
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4000);
+        }
+
+        // Order Modal Logic
+        const orderModal = document.getElementById('order-modal');
+        const modalTitle = document.getElementById('modal-product-title');
+        const modalUnitPriceEl = document.getElementById('modal-unit-price');
+        const modalTotalPriceEl = document.getElementById('modal-total-price');
+
+        function openOrderModal(productName, unitPrice) {
+            currentProductName = productName;
+            currentUnitPrice = unitPrice;
+            modalTitle.textContent = productName;
+            modalUnitPriceEl.textContent = '৳ ' + unitPrice.toLocaleString('en-US');
+            document.getElementById('modal-qty').value = 1;
+            updateModalTotal();
+            orderModal.classList.remove('hidden');
+            orderModal.classList.add('flex');
+        }
+
+        function updateModalTotal() {
+            const qty = Math.max(1, parseInt(document.getElementById('modal-qty').value) || 1);
+            const total = qty * currentUnitPrice;
+            modalTotalPriceEl.textContent = '৳ ' + total.toLocaleString('en-US');
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+        }
+
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) closeOrderModal();
+        });
+
+        function buildOrderMessage() {
+            const name = document.getElementById('modal-name').value.trim() || 'গ্রাহক';
+            const phone = document.getElementById('modal-phone').value.trim() || 'উল্লেখ করা হয়নি';
+            const qty = Math.max(1, parseInt(document.getElementById('modal-qty').value) || 1);
+            const area = document.getElementById('modal-area').value.trim() || 'উল্লেখ করা হয়নি';
+            const total = qty * currentUnitPrice;
+
+            return `নতুন অর্ডার - SA Grammen Meter\n` +
+                   `পণ্য: ${currentProductName}\n` +
+                   `পরিমাণ: ${qty} পিস\n` +
+                   `মোট মূল্য: ৳ ${total.toLocaleString('en-US')}\n` +
+                   `নাম: ${name}\n` +
+                   `মোবাইল: ${phone}\n` +
+                   `ঠিকানা: ${area}`;
+        }
+
+        function sendOrderViaWhatsApp() {
+            const message = buildOrderMessage();
+            openWhatsApp(message);
+            showToast('WhatsApp-এ আপনার অর্ডার মেসেজ তৈরি করা হয়েছে!');
+            closeOrderModal();
+        }
+
+        function copyOrderDetails() {
+            const message = buildOrderMessage();
+            const tempArea = document.createElement('textarea');
+            tempArea.value = message;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('অর্ডারের তথ্য কপি করা হয়েছে! এখন যেকোনো জায়গায় পেস্ট করতে পারবেন।');
+            } catch (err) {
+                showToast('কপি করা যায়নি, অনুগ্রহ করে ম্যানুয়ালি কপি করুন।');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        // Main Contact Form Submit
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const address = document.getElementById('address').value.trim();
+            const waMsg = `নতুন যোগাযোগ/অর্ডার - SA Grammen Meter\nনাম: ${name}\nমোবাইল: ${phone}\nসেবা: ${service}\nঠিকানা: ${address}`;
+            openWhatsApp(waMsg);
+            showToast('WhatsApp খুলছে, অর্ডার পাঠাতে Send চাপুন।');
+        });
+    </script>
+</body>
+</html>
