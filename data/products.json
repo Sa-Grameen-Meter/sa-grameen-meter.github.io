@@ -1,1 +1,10 @@
-{ "items": [] }
+{
+  "items": [
+    {
+      "image": "/images/uploads/50751.jpg",
+      "name": "25 KG",
+      "price": "5000",
+      "details": "Mane valo"
+    }
+  ]
+}
